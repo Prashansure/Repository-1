@@ -17,9 +17,7 @@ def spending_by_person_and_category(expenses):
         person = expense["person"]
         category = expense["category"]
         totals.setdefault(person, {})
-        # TODO: Check how one person's category amount is accumulated.
-        totals[person][category] = totals[person].get(category, 0) - expense["amount"]
-    # TODO: Check that months are not mixed into the category grouping.
+        totals[person][category] = totals[person].get(category, 0) + expense["amount"]
     return totals
 
 def check_solution():
